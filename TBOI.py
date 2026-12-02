@@ -195,10 +195,14 @@ def dar_item(pool):
     pesos_calidad = {"1": 50, "2": 35, "3": 20, "4": 5}
 
     disponibles = [n for n, d in Objetos["items"].items() if d["Pool"] == pool]
+    if not disponibles:
+        print("No hay nada más w.")
+        return
+
     pesos = [pesos_calidad[Objetos["items"][n]["Calidad"]] for n in disponibles]
 
     elegido = random.choices(disponibles, weights=pesos, k=1)[0]
-    datos = Objetos["items"][elegido]
+    datos = Objetos["items"].pop(elegido) 
 
     isaac["puntos"] += datos.get("Puntos", 0)
     vida = datos.get("Vida", 0)
